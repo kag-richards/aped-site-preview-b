@@ -131,7 +131,6 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 .foot::before{background:linear-gradient(90deg,rgba(242,201,184,0),rgba(242,201,184,.5) 50%,rgba(242,201,184,0))}
 @media (max-width:900px){
   .sec--paper,.story__copy{--ct-w:620px;--ct-r:-300px;--ct-b:-230px}
-  .story__copy::before{left:auto}
   .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-grain);background:var(--grain) 0 0/180px 180px}
   .sec--stage::before{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%);mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%)}
 }
@@ -204,15 +203,6 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 @keyframes pop{from{opacity:0}to{opacity:1}}
 
 /* ---------- story ---------- */
-.story{display:grid;grid-template-columns:minmax(0,1fr) 448px;min-height:max(820px,min(100svh,960px))}
-.story__copy{padding:150px 64px 72px var(--m);display:grid;grid-template-columns:minmax(0,560px) 236px;column-gap:40px;align-content:start}
-.story__quote{grid-column:1}
-.story__quote .quote{margin-top:22px}
-.story__quote .small{margin-top:24px;max-width:520px;font-weight:600}
-.story__kokou{grid-column:1;margin-top:56px}
-.story__kokou p.k{font:700 24px/1.5 var(--serif);margin-top:24px;max-width:520px}
-.story__kokou .small{margin-top:10px;font-weight:600}
-.story__video{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:30px}
 .vid{position:relative;width:236px;aspect-ratio:9/16;background:var(--ink);border-radius:4px;overflow:hidden;box-shadow:0 20px 44px rgba(31,43,58,.16)}
 .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -222,15 +212,6 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 .vid .vid__sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vid__label{margin-top:14px;font-weight:700;font-size:14px}
 .vid__note{font-size:13px;color:var(--muted)}
-.story__next{grid-column:1 / -1;margin-top:72px}
-.story__field{position:relative;overflow:hidden;background:#6e5440;color:#fff}
-.story__field img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
-.story__field::before{content:"";position:absolute;inset:0 0 auto;height:160px;background:linear-gradient(rgba(31,43,58,.45),rgba(31,43,58,0));z-index:1}
-.story__field::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(rgba(31,43,58,0),rgba(31,43,58,.92))}
-.story__fieldtext{position:absolute;left:32px;right:32px;bottom:36px;z-index:2}
-.story__fieldtext h2{color:#fff;font-size:25px;line-height:1.4;margin-top:12px}
-.story__fieldtext p.t{font-weight:600;font-size:15px;margin-top:14px;opacity:.92}
-.story__fieldtext .cap2{display:block;font-size:12px;opacity:.72;margin-top:40px}
 
 /* ---------- change (old way / new way) ---------- */
 .change__head{grid-column:1 / span 6}
@@ -246,6 +227,34 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 .change__next{grid-column:1 / -1;margin-top:64px}
 
 /* ---------- the flyover ---------- */
+/* ---- the story band: her words, his line, the field (concept B3-A, Horizon) ---- */
+.story{position:relative;overflow:clip}
+.story__head{background:linear-gradient(180deg,var(--ground) 0,#F2ECE4 52%,#EDDCCF 100%)}
+.story__top{display:grid;grid-template-columns:minmax(0,640px) 1fr;column-gap:56px;align-items:start;padding:150px var(--m) 28px}
+.story__quote .quote{margin-top:22px;text-wrap:balance}
+.story__quote .small{margin-top:24px;max-width:520px;font-weight:600}
+.story__video{position:relative;isolation:isolate;justify-self:end;width:282px;margin:18px clamp(0px,5vw,84px) 0 0}
+.story__video::before{content:"";position:absolute;z-index:-1;width:640px;height:640px;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(252,249,243,.95) 0,rgba(252,249,243,.78) 38%,rgba(252,249,243,0) 70%)}
+.story .vid{width:282px;border:8px solid var(--ink);border-radius:34px;box-shadow:0 26px 54px rgba(31,43,58,.22)}
+.story .vid img,.story .vid video{filter:sepia(.08) saturate(.94)}
+.story .vid .vid__sound{inset:14px 14px auto 14px;border-radius:12px}
+.vid__label{margin-top:14px;font-weight:700;font-size:14px}
+.vid__note{font-size:13px;color:var(--muted)}
+.story__kokou{text-align:center;padding:56px 24px 150px}
+.story__kokou .rule{margin:0 auto}
+.story__kokou p.k{font:700 clamp(25px,2.5vw,33px)/1.35 var(--serif);margin:22px auto 0;max-width:760px;text-wrap:balance}
+.story__kokou .small{margin-top:12px;font-weight:600}
+.story__field{position:relative;height:clamp(560px,52vw,760px);margin:0;overflow:hidden;background:#6e5440;color:#fff}
+.story__field img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.story__field::before{content:"";position:absolute;inset:0 0 auto;height:300px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#EDDCCF 0,rgba(237,220,207,.84) 36%,rgba(237,220,207,0) 100%)}
+.story__field::after{content:"";position:absolute;inset:44% 0 0 0;z-index:1;pointer-events:none;background:linear-gradient(rgba(31,43,58,0),rgba(31,43,58,.9))}
+.story__line{position:absolute;z-index:2;left:0;right:0;top:128px;height:2px;background:var(--lat)}
+.story__line::before{content:"";position:absolute;left:var(--m);top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--lat)}
+.story__fieldtext{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:52px}
+.story__fieldtext h2{color:#fff;font-size:clamp(27px,3vw,42px);line-height:1.25;margin-top:12px;max-width:780px}
+.story__fieldtext p.t{font-weight:600;font-size:16px;margin-top:14px;opacity:.94}
+.story__fieldtext .cap2{position:absolute;right:0;bottom:-26px;font-size:12px;opacity:.74}
 .fly{position:relative;background:var(--ink)}
 .fly__track{position:relative;height:500vh}
 .fly__anchor{position:absolute;left:0;width:1px;height:1px}
@@ -542,10 +551,8 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 @media (max-width:1180px){
   .links{display:none}
   .burger{display:inline-flex}
-  .story{grid-template-columns:minmax(0,1fr) 380px}
-  .story__copy{grid-template-columns:1fr;padding-right:48px}
-  .story__video{grid-column:1;grid-row:auto;margin-top:48px;display:flex;gap:24px;align-items:end}
-  .story__video .vid{width:200px}
+  .story__top{grid-template-columns:1fr;padding-right:48px}
+  .story__video{justify-self:start;margin:44px 0 0 0}
   .figs{grid-template-columns:repeat(3,1fr);row-gap:32px}
   .figs li:nth-child(4){padding-left:0;border-left:0}
   .people{grid-template-columns:repeat(3,1fr)}
@@ -576,16 +583,18 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
   .route{padding-top:30px}
   .route__dist b{font-size:22px}
   .cap{left:16px;bottom:14px;font-size:11.5px}
-  .story{display:flex;flex-direction:column;min-height:0}
-  .story__copy{display:block;padding:88px 20px 56px}
-  .story__video{display:flex;gap:18px;align-items:end;margin-top:36px}
-  .story__video .vid{width:150px}
-  .story__kokou{margin-top:44px}
-  .story__kokou p.k{font-size:21px}
-  .story__next{margin-top:48px}
-  .story__field{height:560px}
-  .story__fieldtext{left:20px;right:20px;bottom:28px}
-  .story__fieldtext h2{font-size:23px}
+  .story__top{display:block;padding:88px 20px 8px}
+  .story__video{margin:36px auto 0;width:224px}
+  .story .vid{width:224px;border-width:6px;border-radius:28px}
+  .story__video::before{width:480px;height:480px}
+  .story__kokou{padding:40px 20px 110px}
+  .story__kokou p.k{font-size:22px}
+  .story__field{height:600px}
+  .story__field::before{height:240px}
+  .story__line{top:104px}
+  .story__fieldtext{left:20px;right:20px;bottom:44px}
+  .story__fieldtext h2{font-size:24px}
+  .story__fieldtext .cap2{position:static;display:block;margin-top:22px}
   .ways{display:block;margin-top:48px}
   .ways .new{margin-top:40px}
   .ways li{font-size:16px;padding:16px 0}
@@ -667,6 +676,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
   .foot__base{margin-top:48px}
   .stack-m>*+*{margin-top:40px}
 }
+.split__b--vid{display:flex;gap:24px;align-items:end}
+.split__b--vid .vid{flex:none}
+@media (max-width:900px){.split__b--vid{flex-direction:column;align-items:flex-start;gap:14px}.split__b--vid .vid{width:min(240px,72vw)}}
 @media (min-width:901px){.only-m{display:none!important}}
 @media (max-width:900px){.only-d{display:none!important}}
 /* laterite on the stage color is 4.2:1; the darker laterite keeps small text above 4.5:1 there */
@@ -777,7 +789,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
       <h2 class="h2" id="tm-title">Why the health center comes next.</h2>
       <p class="lead">Maternal health programs reached every target. What they cannot do is shorten the road. Mawunyo explains what the distance means for mothers like her: the hard journey of a pregnant woman to the nearest health center, and the emergency transfer to a hospital when more specialized care is needed.</p>
     </div>
-    <div class="split__b" style="display:flex;gap:24px;align-items:end">
+    <div class="split__b split__b--vid">
       
 <div class="vid" data-video>
   <img src="/aped-site-preview-b/assets/img/photos/testimony-poster-360.webp" width="360" height="640" alt="Mawunyo, holding her baby, speaks to the camera in a garden, with English subtitles." loading="lazy" decoding="async">
