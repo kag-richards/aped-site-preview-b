@@ -34,8 +34,8 @@
      Scroll sets a target time; a rAF loop eases currentTime toward it and only seeks again after "seeked". */
   var F = null;
   var track = document.querySelector("[data-fly]");
-  // Phase boundaries in clip seconds: foundations, walls, roof, doors open (see PLAN.md timing table)
-  var T = [0, 4.6, 8.6, 12.0, 19.95];
+  // Phase boundaries in clip seconds: dig and pour the foundations, walls, roof, doors open (see PLAN.md timing table)
+  var T = [0, 7.5, 11.0, 14.0, 19.95];
   if (track && !reduce) {
     var stage = track.querySelector(".fly__stage");
     F = {
@@ -157,9 +157,17 @@
       var v = document.createElement("video");
       v.src = btn.getAttribute("data-src");
       v.controls = true; v.playsInline = true; v.autoplay = true;
+      v.muted = true;   // plays muted, English subtitles are burned in; a button turns the sound on
       v.setAttribute("aria-label", btn.getAttribute("aria-label"));
       frame.innerHTML = "";
       frame.appendChild(v);
+      var snd = document.createElement("button");
+      snd.type = "button"; snd.className = "vid__sound";
+      var paint = function () { snd.textContent = v.muted ? "Sound off. Tap for sound" : "Sound on. Tap to mute"; snd.setAttribute("aria-pressed", v.muted ? "false" : "true"); };
+      snd.addEventListener("click", function () { v.muted = !v.muted; paint(); });
+      v.addEventListener("volumechange", paint);
+      paint();
+      frame.appendChild(snd);
       v.focus();
     });
   });

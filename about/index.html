@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://apedassociation.org/assets/img/brand/og-card-b.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="APED Association: the nearest care is up to 40 km down this road. Lay the foundation of the Kpotamé health center.">
+<meta property="og:image:alt" content="APED Association: the nearest care is up to 40 km down this road. Lay the foundation of the Kpotamé Community Health Center.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/aped-site-preview-b/assets/img/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/aped-site-preview-b/assets/img/brand/apple-touch-icon.png">
@@ -26,14 +26,23 @@
 <link rel="preload" href="/aped-site-preview-b/assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>/* APED site B, "Daylight". One accent (laterite), hairlines, drawing sheets. Inlined into every page. */
-@font-face{font-family:"Merriweather";font-style:normal;font-weight:400;font-display:swap;src:url(/aped-site-preview-b/assets/fonts/merriweather-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Merriweather";font-style:normal;font-weight:700;font-display:swap;src:url(/aped-site-preview-b/assets/fonts/merriweather-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Merriweather";font-style:italic;font-weight:400;font-display:swap;src:url(/aped-site-preview-b/assets/fonts/merriweather-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:200 1000;font-display:swap;src:url(/aped-site-preview-b/assets/fonts/nunito-sans-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Merriweather";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/merriweather-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Merriweather";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/merriweather-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Merriweather";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/merriweather-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:200 1000;font-display:swap;src:url(/assets/fonts/nunito-sans-latin-wght-normal.woff2) format("woff2")}
 /* metric-matched fallbacks so the swap does not shift the layout */
 @font-face{font-family:"Merriweather Fallback";src:local("Georgia");size-adjust:112%;ascent-override:88%;descent-override:24%;line-gap-override:0%}
 @font-face{font-family:"Nunito Fallback";src:local("Arial");size-adjust:98%;ascent-override:104%;descent-override:36%;line-gap-override:0%}
 
+:root{
+  /* TEXTURE DIALS. Each is a plain opacity, 0 turns that layer off, 1 is the strongest it was designed to go.
+     --tx-grain   paper grain on the ground (the gray-green page)
+     --tx-grid    survey grid behind the drawing sheets (the pale green "stage" sections)
+     --tx-contour terrain contour lines in a corner of the white "paper" sections and the story
+     --tx-wash    warm red-earth light behind the hero, page heads and the ask
+     --tx-seam    hairlines that dissolve at both ends, where two sections of the same color meet and above the footer */
+  --tx-grain:.5; --tx-grid:.5; --tx-contour:.5; --tx-wash:.7; --tx-seam:.7;
+}
 :root{
   --ground:#EDEFEA; --stage:#DCE5DF; --paper:#FAFAF7; --ink:#1F2B3A; --muted:#56616D; --lat:#B2492A; --lat-d:#963A1F;
   --lat-soft:#F2C9B8; --hair:rgba(31,43,58,.15); --hair-s:rgba(31,43,58,.28); --white:#fff;
@@ -79,6 +88,53 @@ button{font:inherit}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .rule{height:2px;width:40px;background:var(--lat);border:0;margin:0}
 .hairtop{border-top:1px solid var(--hair)}
+
+/* ---------- texture ----------
+   One quiet layer per kind of surface, each from APED's own world, each faded out at its edges.
+   ground: paper grain. stage (where the technician's drawings sit): his survey grid.
+   paper: terrain contours, the land the community cleared. hero, page heads, ask: red-earth light.
+   Every layer sits BEHIND content (z-index -1 inside an isolated box), so photographs, the flyover
+   and text always paint over it. Static: no animation. Dials are at the top of this file. */
+body{position:relative}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .17 0 0 0 0 .23 .6 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-grain);
+  background:var(--grain) 0 0/180px 180px}
+.top.is-solid:not(.is-dark)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-grain);background:var(--grain) 0 0/180px 180px}
+.sec--stage,.sec--paper,.story__copy,.hero__copy,.ph__copy,.ask__copy,.foot{position:relative;isolation:isolate}
+/* survey grid: 24px minor, 120px major, fading out toward the section edges */
+.sec--stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-grid);
+  background:
+    linear-gradient(90deg,rgba(31,43,58,.10) 1px,transparent 1px) 0 0/120px 120px,
+    linear-gradient(rgba(31,43,58,.10) 1px,transparent 1px) 0 0/120px 120px,
+    linear-gradient(90deg,rgba(31,43,58,.05) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(rgba(31,43,58,.05) 1px,transparent 1px) 0 0/24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 32% 50%,#000 20%,transparent 80%);
+          mask-image:radial-gradient(ellipse 70% 75% at 32% 50%,#000 20%,transparent 80%)}
+/* terrain contours, anchored in one corner and dissolved toward the middle */
+.sec--paper::before,.story__copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:var(--tx-contour);
+  width:var(--ct-w,900px);aspect-ratio:9/7;right:var(--ct-r,-380px);bottom:var(--ct-b,-300px);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 700'%3E%3Cpath d='M486 330C485 334 484 338 481 342C478 345 474 349 469 351C464 353 457 353 452 354C446 355 442 354 437 355C432 356 428 359 422 359C416 360 408 361 403 360C397 359 392 356 388 353C384 350 381 346 379 342C378 338 376 334 377 330C377 326 380 322 383 319C386 316 391 314 395 311C398 308 401 305 406 303C410 301 416 299 421 298C427 298 433 300 438 301C443 302 447 304 453 305C458 306 464 307 469 309C474 311 480 314 483 318C485 321 486 326 486 330ZM544 327C544 335 541 344 536 350C531 357 522 364 512 368C502 371 487 371 477 372C466 373 459 372 449 375C440 377 431 383 420 385C409 387 393 389 382 387C371 385 360 378 352 372C344 366 339 358 335 351C332 343 329 334 331 327C333 320 341 312 348 306C354 300 362 296 369 291C376 286 381 279 389 275C397 271 408 266 419 265C429 264 441 268 452 270C462 272 470 275 481 278C491 280 504 281 513 285C523 290 534 296 539 303C544 310 545 319 544 327ZM610 324C609 336 607 350 599 361C591 371 575 382 560 387C544 392 520 391 504 392C487 394 477 393 462 397C448 401 434 412 417 415C399 419 375 422 356 419C338 416 321 405 308 396C296 386 285 374 280 362C275 350 273 335 277 324C282 313 298 302 309 293C319 284 332 279 342 270C352 262 357 251 369 243C381 236 399 228 415 226C431 225 451 231 467 234C483 237 497 241 513 245C530 249 551 251 565 258C580 265 595 276 602 287C610 298 610 312 610 324ZM679 321C679 338 678 358 667 372C656 387 633 401 610 408C588 415 554 411 531 413C509 415 495 415 476 421C456 427 437 444 412 450C388 456 353 459 327 455C301 450 277 436 258 423C240 409 223 392 217 375C210 358 210 337 218 321C227 305 254 291 270 280C286 268 302 261 315 249C327 238 331 220 347 209C363 198 388 187 410 184C433 181 460 189 483 193C507 197 527 202 551 207C574 213 604 217 623 227C643 237 660 254 669 270C678 285 679 304 679 321ZM753 318C753 340 757 366 742 385C728 404 696 423 665 432C635 440 590 433 560 436C531 439 516 441 490 450C465 459 439 483 406 491C374 498 327 503 293 496C259 490 225 472 200 455C175 437 149 414 141 391C134 368 138 339 153 318C168 297 209 281 231 266C253 251 271 243 286 228C301 212 302 187 322 171C342 156 374 141 404 136C434 132 470 142 501 146C533 150 563 155 594 163C625 170 664 177 689 192C713 207 730 230 740 251C751 272 753 296 753 318ZM831 315C833 343 842 376 824 400C806 424 763 447 725 457C686 467 628 457 592 461C556 466 539 471 506 484C474 496 441 528 399 538C357 548 299 551 254 543C210 535 166 513 132 491C99 469 63 439 55 409C46 380 58 341 81 315C104 289 164 271 193 253C222 234 239 226 256 205C273 185 270 150 293 130C316 109 358 89 396 83C434 76 480 87 522 91C563 95 605 99 645 110C685 120 734 132 762 153C790 173 803 205 815 232C826 259 829 287 831 315ZM912 312C915 346 933 387 912 416C891 445 835 472 788 485C740 497 670 483 627 490C583 497 564 507 525 524C485 541 441 580 389 592C337 604 267 605 211 595C156 585 98 559 56 532C14 505 -35 467 -44 431C-52 394 -28 344 6 312C39 280 120 261 156 240C193 218 207 208 224 182C242 156 234 111 261 84C288 58 339 33 386 23C434 14 491 23 545 27C598 31 655 34 705 48C754 61 811 83 842 110C872 138 878 180 890 213C902 247 908 278 912 312ZM997 309C1003 349 1030 399 1007 434C983 468 912 500 856 515C799 530 718 514 666 524C615 534 594 553 545 575C497 597 441 642 377 654C313 667 231 664 163 652C95 639 22 612 -31 579C-84 547 -148 500 -156 455C-163 410 -121 347 -75 309C-29 271 76 252 120 227C164 202 172 189 189 157C206 125 193 67 223 33C254 -0 317 -31 375 -44C432 -58 504 -52 571 -49C637 -46 715 -45 774 -26C834 -7 897 27 929 64C961 100 955 153 966 194C977 235 990 269 997 309Z' fill='none' stroke='%23B2492A' stroke-opacity='.32' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);
+          mask-image:radial-gradient(closest-side,#000 25%,transparent 100%)}
+.sec--paper{overflow:clip}
+.story__copy{overflow:clip;--ct-w:860px;--ct-r:auto;--ct-b:-330px}
+.story__copy::before{left:-360px;display:none}
+/* red-earth light: low and warm, rising from where the road and the ask sit */
+.hero__copy::after,.ph__copy::after,.ask__copy::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-wash);
+  background:radial-gradient(ellipse 90% 60% at 8% 82%,rgba(178,73,42,.12),rgba(178,73,42,.045) 45%,rgba(178,73,42,0) 75%),
+             radial-gradient(ellipse 70% 45% at 30% 0%,rgba(188,211,226,.30),rgba(188,211,226,0) 70%);
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+/* seams: a hairline that dissolves at both ends */
+.foot::before,.sec:not(.sec--paper):not(.sec--stage)+.ask::before,.ph+.sec:not(.sec--paper):not(.sec--stage)::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;opacity:var(--tx-seam);
+  background:linear-gradient(90deg,rgba(178,73,42,0),rgba(178,73,42,.55) 50%,rgba(178,73,42,0))}
+.ask,.ph+.sec{position:relative}
+.foot::before{background:linear-gradient(90deg,rgba(242,201,184,0),rgba(242,201,184,.5) 50%,rgba(242,201,184,0))}
+@media (max-width:900px){
+  .sec--paper,.story__copy{--ct-w:620px;--ct-r:-300px;--ct-b:-230px}
+  .story__copy::before{left:auto}
+  .top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--tx-grain);background:var(--grain) 0 0/180px 180px}
+  .sec--stage::before{-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%);mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%)}
+}
 
 /* ---------- buttons, links ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 32px;border-radius:2px;
@@ -148,7 +204,7 @@ button{font:inherit}
 @keyframes pop{from{opacity:0}to{opacity:1}}
 
 /* ---------- story ---------- */
-.story{display:grid;grid-template-columns:minmax(0,1fr) 448px;min-height:max(820px,min(100svh,960px));background:var(--ground)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) 448px;min-height:max(820px,min(100svh,960px))}
 .story__copy{padding:150px 64px 72px var(--m);display:grid;grid-template-columns:minmax(0,560px) 236px;column-gap:40px;align-content:start}
 .story__quote{grid-column:1}
 .story__quote .quote{margin-top:22px}
@@ -162,6 +218,8 @@ button{font:inherit}
 .vid button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .vid button span{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .vid button:hover span{transform:scale(1.06)}
+.vid .vid__sound{position:absolute;inset:10px 10px auto 10px;width:auto;height:auto;padding:9px 12px;border-radius:4px;background:rgba(31,43,58,.86);color:#fff;font:700 13px/1.2 var(--sans,inherit);display:block;text-align:center}
+.vid .vid__sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vid__label{margin-top:14px;font-weight:700;font-size:14px}
 .vid__note{font-size:13px;color:var(--muted)}
 .story__next{grid-column:1 / -1;margin-top:72px}
@@ -203,13 +261,21 @@ button{font:inherit}
 .fly__tag p{font-size:13px;font-weight:600;margin-top:8px;opacity:.9}
 .fly__tag .n{font:700 13px/1 var(--serif);color:var(--lat-soft);margin-top:10px}
 .fly__low{position:absolute;left:56px;right:56px;bottom:30px}
-.fly__phases{position:relative;height:120px}
-.fly__ph{position:absolute;left:0;bottom:0;max-width:640px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.fly__phases{position:relative;height:262px}
+.fly__ph{position:absolute;left:0;bottom:0;width:min(470px,100%);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
 .fly__ph.is-on{opacity:1;transform:none}
-.fly__ph .num{font:700 15px/1 var(--serif);color:var(--lat-soft)}
-.fly__ph h3{color:#fff;font-size:clamp(30px,3.2vw,46px);line-height:1.15;margin-top:10px}
-.fly__ph p{font-size:16px;font-weight:600;margin-top:12px;opacity:.94}
-.fly__ph p strong{color:#fff;font-weight:800}
+.sign{background:var(--paper);color:var(--ink);box-shadow:0 18px 44px rgba(18,26,38,.4)}
+.sign__head{display:flex;justify-content:space-between;gap:12px;background:var(--lat);color:#fff;font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:11px 18px}
+.sign__body{padding:16px 18px 14px}
+.fly__ph h3{color:var(--ink);font-size:clamp(24px,2.3vw,31px);line-height:1.15}
+.fly__ph .sign__line{font-size:15px;font-weight:600;margin-top:8px;color:var(--muted)}
+.fly__ph .sign__line strong{color:var(--ink);font-weight:800}
+.sign__rows{margin-top:13px;padding-top:12px;border-top:1px solid var(--hair)}
+.sign__name{font-size:13.5px;font-weight:800;line-height:1.35}
+.sign__rows dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:9px 0 0;font-size:13px;line-height:1.4}
+.sign__rows dt{color:var(--muted)}
+.sign__rows dd{margin:0}
+.sign__foot{background:#F2E4DD;color:var(--lat-d);font:800 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 18px}
 .fly__cta{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:380px;text-align:right;
   opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility 0s .35s}
 .fly__cta.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
@@ -534,8 +600,11 @@ button{font:inherit}
   .fly__low{left:20px;right:20px;bottom:18px}
   .fly__phases{height:252px}
   .fly__ph{bottom:auto;top:0}
-  .fly__ph h3{font-size:28px}
-  .fly__ph p{font-size:15px}
+  .fly__ph h3{font-size:24px}
+  .fly__ph .sign__line{font-size:14.5px}
+  .sign__rows,.sign__foot{display:none}
+  .sign__body{padding:13px 16px 14px}
+  .sign__head{padding:10px 16px}
   .fly__cta{left:0;right:auto;bottom:0;align-items:stretch;text-align:left;max-width:none;width:100%}
   .fly__cta .btn{width:100%}
   .fly__meta{display:block;margin-top:16px;font-size:11px}

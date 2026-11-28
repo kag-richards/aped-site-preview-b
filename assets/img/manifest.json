@@ -200,6 +200,25 @@
    2048
   ]
  },
+ "assets/img/photos/mother-road": {
+  "h": 2017,
+  "w": 1440,
+  "widths": [
+   480,
+   768,
+   1100,
+   1440
+  ]
+ },
+ "assets/img/photos/mother-road-m": {
+  "h": 1128,
+  "w": 1100,
+  "widths": [
+   480,
+   768,
+   1100
+  ]
+ },
  "assets/img/photos/road": {
   "h": 2420,
   "w": 1728,
@@ -226,6 +245,22 @@
    1400,
    2200,
    3000
+  ]
+ },
+ "assets/img/photos/schoolgirls": {
+  "h": 1280,
+  "w": 1015,
+  "widths": [
+   600,
+   1015
+  ]
+ },
+ "assets/img/photos/schoolgirls-wide": {
+  "h": 445,
+  "w": 1015,
+  "widths": [
+   700,
+   1015
   ]
  },
  "assets/img/photos/sewing-apprentice": {
@@ -266,7 +301,7 @@
   ]
  },
  "assets/img/renders/finished-forecourt": {
-  "h": 1138,
+  "h": 1075,
   "w": 2200,
   "widths": [
    760,
@@ -284,7 +319,7 @@
   ]
  },
  "assets/img/renders/render-front": {
-  "h": 1171,
+  "h": 1105,
   "w": 2200,
   "widths": [
    800,
