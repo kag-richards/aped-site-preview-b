@@ -201,7 +201,7 @@
   ]
  },
  "assets/img/photos/mother-road": {
-  "h": 2017,
+  "h": 2018,
   "w": 1440,
   "widths": [
    480,
@@ -211,7 +211,7 @@
   ]
  },
  "assets/img/photos/mother-road-m": {
-  "h": 1128,
+  "h": 1129,
   "w": 1100,
   "widths": [
    480,
@@ -305,6 +305,24 @@
   "w": 2200,
   "widths": [
    760,
+   1400,
+   2200
+  ]
+ },
+ "assets/img/renders/photo-corner": {
+  "h": 752,
+  "w": 1424,
+  "widths": [
+   800,
+   1400,
+   1424
+  ]
+ },
+ "assets/img/renders/photo-front": {
+  "h": 1112,
+  "w": 2200,
+  "widths": [
+   800,
    1400,
    2200
   ]

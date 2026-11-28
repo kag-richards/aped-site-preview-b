@@ -35,7 +35,7 @@
   var F = null;
   var track = document.querySelector("[data-fly]");
   // Phase boundaries in clip seconds: dig and pour the foundations, walls, roof, doors open (see PLAN.md timing table)
-  var T = [0, 7.5, 11.0, 14.0, 19.95];
+  var T = [0, 5.5, 10.0, 12.0, 16.45];
   if (track && !reduce) {
     var stage = track.querySelector(".fly__stage");
     F = {
@@ -129,7 +129,7 @@
         // big jumps ease in over a few frames; small ones go straight to the frame
         var next = Math.abs(d) > 0.5 ? cur + d * 0.6 : F.target;
         F.t0 = performance.now();
-        v.currentTime = clamp(next, 0, 19.95);
+        v.currentTime = clamp(next, 0, 16.45);
       } else { F.running = false; return; }
     }
     requestAnimationFrame(step);
