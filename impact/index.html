@@ -125,7 +125,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
              radial-gradient(ellipse 70% 45% at 30% 0%,rgba(188,211,226,.30),rgba(188,211,226,0) 70%);
   -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 /* seams: a hairline that dissolves at both ends */
-.foot::before,.sec:not(.sec--paper):not(.sec--stage)+.ask::before,.ph+.sec:not(.sec--paper):not(.sec--stage)::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;opacity:var(--tx-seam);
+.foot::before,.sec:not(.sec--paper):not(.sec--stage)+.ask::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;opacity:var(--tx-seam);
   background:linear-gradient(90deg,rgba(178,73,42,0),rgba(178,73,42,.55) 50%,rgba(178,73,42,0))}
 .ask,.ph+.sec{position:relative}
 .foot::before{background:linear-gradient(90deg,rgba(242,201,184,0),rgba(242,201,184,.5) 50%,rgba(242,201,184,0))}
@@ -851,17 +851,17 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 
 
 <section class="sec" style="padding-top:96px" aria-label="Impact figures">
-  <div class="wrap"><ul class="figs" style="margin-top:0"><li><b>450+</b><span>Vulnerable children supported through education, 256 of them girls</span></li><li><b>120</b><span>Sanitation facilities built</span></li><li><b>170+</b><span>Women in health and economic empowerment programs</span></li><li><b>600+</b><span>Households reached through WASH</span></li><li><b>74%</b><span>Average program implementation rate</span></li></ul></div>
+  <div class="wrap"><ul class="figs" style="margin-top:0" data-reveal="steps"><li><b>450+</b><span>Vulnerable children supported through education, 256 of them girls</span></li><li><b>120</b><span>Sanitation facilities built</span></li><li><b>170+</b><span>Women in health and economic empowerment programs</span></li><li><b>600+</b><span>Households reached through WASH</span></li><li><b>74%</b><span>Average program implementation rate</span></li></ul></div>
 </section>
 
 <section class="sec sec--paper" aria-labelledby="perf-title">
   <div class="wrap split" style="align-items:start">
-    <div class="split__a">
+    <div class="split__a" data-reveal="head">
       <p class="kicker">Program performance</p>
       <h2 class="h2" id="perf-title">Planned against achieved, 2023 to 2025.</h2>
       <p class="lead">Six program areas. Strong field delivery in maternal health and WASH infrastructure; the gaps in vocational training and hygiene kits show where more funding goes furthest.</p>
     </div>
-    <div class="split__b">
+    <div class="split__b" data-reveal="right">
       <ul class="perf"><li><p class="t">Maternal Health<small>60 of 60 planned</small></p><div class="b" role="img" aria-label="100 percent achieved"><i style="width:100%"></i></div><p class="r">100%</p></li><li><p class="t">WASH Infrastructure<small>120 of 120 planned</small></p><div class="b" role="img" aria-label="100 percent achieved"><i style="width:100%"></i></div><p class="r">100%</p></li><li><p class="t">Women&#39;s Economic Empowerment<small>110 of 120 planned</small></p><div class="b" role="img" aria-label="92 percent achieved"><i style="width:92%"></i></div><p class="r">92%</p></li><li><p class="t">Education<small>450 of 600 planned</small></p><div class="b" role="img" aria-label="75 percent achieved"><i style="width:75%"></i></div><p class="r">75%</p></li><li><p class="t">Hygiene Kits Distribution<small>105 of 150 planned</small></p><div class="b" role="img" aria-label="70 percent achieved"><i style="width:70%"></i></div><p class="r">70%</p></li><li><p class="t">Vocational Training<small>55 of 90 planned</small></p><div class="b" role="img" aria-label="61 percent achieved"><i style="width:61%"></i></div><p class="r">61%</p></li></ul>
     </div>
     <ul style="grid-column:1/-1;margin-top:72px" class="cards3 cards2">
@@ -873,7 +873,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 <section class="sec" aria-labelledby="comm-title">
   <div class="wrap">
     <div class="split">
-      <div class="split__a"><p class="kicker">Community impact</p><h2 class="h2" id="comm-title">What changed in daily life.</h2></div>
+      <div class="split__a" data-reveal="head"><p class="kicker">Community impact</p><h2 class="h2" id="comm-title">What changed in daily life.</h2></div>
       <figure class="photo split__b">
 <img src="/aped-site-preview-b/assets/img/photos/hair-salon-2048.webp" srcset="/aped-site-preview-b/assets/img/photos/hair-salon-600.webp 600w, /aped-site-preview-b/assets/img/photos/hair-salon-1000.webp 1000w, /aped-site-preview-b/assets/img/photos/hair-salon-1600.webp 1600w, /aped-site-preview-b/assets/img/photos/hair-salon-2048.webp 2048w" sizes="(max-width:900px) 100vw, 48vw" width="2048" height="1536" alt="A busy hair salon: women and apprentices at work in front of a long mirror." loading="lazy" decoding="async"><figcaption>A salon at work. Photograph: APED.</figcaption></figure>
     </div>
@@ -888,7 +888,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
       <h2 class="h2" id="tm-title">Why the health center comes next.</h2>
       <p class="lead">Maternal health programs reached every target. What they cannot do is shorten the road. Mawunyo explains what the distance means for mothers like her: the hard journey of a pregnant woman to the nearest health center, and the emergency transfer to a hospital when more specialized care is needed.</p>
     </div>
-    <div class="split__b split__b--vid">
+    <div class="split__b split__b--vid" data-reveal="right">
       
 <div class="vid" data-video>
   <img src="/aped-site-preview-b/assets/img/photos/testimony-poster-360.webp" width="360" height="640" alt="Mawunyo, holding her baby, speaks to the camera in a garden, with English subtitles." loading="lazy" decoding="async">
