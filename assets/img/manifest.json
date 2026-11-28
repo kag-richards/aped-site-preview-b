@@ -310,12 +310,12 @@
   ]
  },
  "assets/img/renders/photo-corner": {
-  "h": 752,
-  "w": 1424,
+  "h": 1162,
+  "w": 2200,
   "widths": [
    800,
    1400,
-   1424
+   2200
   ]
  },
  "assets/img/renders/photo-front": {
