@@ -686,6 +686,103 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 /* laterite on the stage color is 4.2:1; the darker laterite keeps small text above 4.5:1 there */
 .sec--stage .kicker,.sec--stage .tlink,.sec--stage .places b,.sec--stage .num{color:var(--lat-d)}
 .sec--stage .tlink{border-color:var(--lat-d)}
+
+/* ---------- blends (home): one continuous ground ----------
+   KAR 11/28: carry the story band's haze-into-field language down the page, so sections roll into each other.
+   CSS gradients and masks only; every fade is static and sits outside the text it would touch.
+   Clean on purpose (KAR: not everywhere): proof, beyond the center and the team keep their edges; the top of the film (the curtain opens), the film's own frame, the technician's drawings, the footer. */
+/* 1. hero: the road photograph dissolves into the ground on its left and bottom, so the copy and the photo share one field.
+   The caption now sits on the ground below the fade, in ink. */
+.hero__media{background:none}
+.hero__media::after{display:none}
+.hero__media img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.32) 6%,rgba(0,0,0,.72) 13%,#000 22%),linear-gradient(180deg,#000 80%,rgba(0,0,0,.6) 88%,rgba(0,0,0,.18) 94%,transparent 98%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.32) 6%,rgba(0,0,0,.72) 13%,#000 22%),linear-gradient(180deg,#000 80%,rgba(0,0,0,.6) 88%,rgba(0,0,0,.18) 94%,transparent 98%);
+  mask-composite:intersect}
+.hero .cap{color:var(--ink);opacity:1;bottom:14px;left:auto;right:56px;text-align:right}
+/* 2. the field's dusk rolls on into the paper of "the same road, two endings" */
+/* it passes through the same dust (#EDDCCF) that sits above the field, so the photograph is held between two hazes */
+.story__head{background:linear-gradient(180deg,rgba(237,239,234,0) 0,#F2ECE4 52%,#EDDCCF 100%)}
+.story__field::after{background:linear-gradient(rgba(31,43,58,0),rgba(31,43,58,.9) 92%,#303A48 100%)}
+.story + .sec--paper{padding-top:200px;
+  background:linear-gradient(180deg,#303A48 0,#4A4B55 12%,#746A6B 27%,#A6958D 44%,#D3C1B5 62%,#EDDCCF 78%,#F5EEE8 89%,rgba(250,250,247,0) 100%) top/100% 184px no-repeat,var(--paper)}
+/* 3. the film lets go into the drawing table: the last frame of the 3D impression melts down into the floor plan.
+   The stage also dissolves into the ground at its foot. Without the film (no script, reduced motion) it opens from the ground. */
+.is-home .fly + .sec--stage{padding-top:176px;
+  background:linear-gradient(180deg,rgba(220,229,223,0) 0,var(--stage) 150px,var(--stage) calc(100% - 170px),rgba(220,229,223,0) 100%)}
+.is-home .fly + .sec--stage::before{
+  -webkit-mask-image:radial-gradient(ellipse 70% 75% at 32% 50%,#000 20%,transparent 80%),linear-gradient(180deg,transparent 0,#000 260px);-webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 70% 75% at 32% 50%,#000 20%,transparent 80%),linear-gradient(180deg,transparent 0,#000 260px);mask-composite:intersect}
+@media (prefers-reduced-motion:no-preference){
+  .js .is-home .fly + .sec--stage{padding-top:240px;
+    background:linear-gradient(180deg,rgba(31,43,58,var(--fly-end,.9)) 0,rgba(31,43,58,.74) 12%,rgba(31,43,58,.52) 26%,rgba(31,43,58,.3) 44%,rgba(31,43,58,.13) 64%,rgba(31,43,58,.03) 84%,rgba(31,43,58,0) 100%) top/100% 216px no-repeat,
+               linear-gradient(180deg,var(--stage) calc(100% - 170px),rgba(220,229,223,0) 100%)}
+}
+/* 4. the ask, dialed down: the sky behind the finished building rises out of the ground instead of starting on a line,
+   and the laterite seam above it stays the one line on the way to the gift */
+.ask__scene{background:none;isolation:isolate}
+.ask__scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#BCD3E2 0%,#D4E1E6 46%,#EEF0EA 78%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 40px,#000 112px),linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 70px,rgba(0,0,0,.85) 150px,#000 220px);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 40px,#000 112px),linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 70px,rgba(0,0,0,.85) 150px,#000 220px);
+  mask-composite:intersect}
+@media (max-width:900px){
+  .hero__media img{
+    -webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.22) 84%,transparent 92%);
+    mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.22) 84%,transparent 92%)}
+  .hero .cap{left:20px;right:20px;bottom:2px;text-align:left;max-width:none;font-size:12px}
+  .story + .sec--paper{padding-top:136px;background-size:100% 120px,auto}
+  .is-home .fly + .sec--stage{padding-top:120px}
+  .is-home .fly + .sec--stage::before{
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%),linear-gradient(180deg,transparent 0,#000 180px);
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 40%,#000 20%,transparent 85%),linear-gradient(180deg,transparent 0,#000 180px)}
+  .js .is-home .fly + .sec--stage{--fly-end:1;padding-top:176px;background-size:100% 150px,auto}
+  .ask__scene::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 48px,#000 140px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 48px,#000 140px)}
+}
+/* laterite on the sky panel was 3.5:1 (now 3.9:1 where the sky rises from the ground); the darker laterite keeps the kicker above 4.5:1 */
+.ask__scenetext .kicker{color:var(--lat-d)}
+
+/* ---------- arrivals (KAR 11/28): a few things enter once as they scroll in ----------
+   Driven by data-reveal in the templates. Plain CSS never hides anything: the start state exists only
+   under .is-pre, which assets/js/site.js adds to elements still below the fold (never with reduced motion,
+   never without script). Transform and opacity only, one curve, each element plays once.
+   up/left/right/fade/rise/build: the element itself. head: its kicker fades, its heading rises.
+   lines: the quote, a line at a time. steps: the children of a list, in order (one such list per view). */
+:root{--rv-ease:cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:no-preference){
+  .is-in,.is-in[data-reveal=head]>.kicker,.is-in[data-reveal=head]>.h2,.is-in .rv-w,.is-in[data-reveal=steps]>li{
+    transition:opacity var(--rv-t,.7s) var(--rv-ease),transform var(--rv-t,.7s) var(--rv-ease);transition-delay:var(--rv-d,0s)}
+  .is-pre{opacity:0;transform:translate3d(var(--rv-x,0),var(--rv-y,0),0)}
+  .is-pre[data-reveal=left]{--rv-x:-32px}
+  .is-pre[data-reveal=right]{--rv-x:32px}
+  .is-pre[data-reveal=rise]{opacity:1;--rv-y:40px}
+  .is-pre[data-reveal=build]{--rv-y:28px}
+  /* containers whose parts move instead of the whole */
+  .is-pre[data-reveal=head],.is-pre[data-reveal=lines],.is-pre[data-reveal=steps]{opacity:1;transform:none}
+  .is-pre[data-reveal=head]>.kicker{opacity:0}
+  .is-pre[data-reveal=head]>.h2{opacity:0;transform:translate3d(0,16px,0)}
+  [data-reveal=head]>.h2{--rv-t:.6s;--rv-d:.08s}
+  [data-reveal=head]>.kicker{--rv-t:.6s}
+  .rv-w{display:inline-block}
+  .is-pre .rv-w{opacity:0;transform:translate3d(0,.42em,0)}
+  .rv-w{--rv-d:calc(var(--l,0) * .11s)}
+  .is-pre[data-reveal=steps]>li{opacity:0;transform:translate3d(0,16px,0)}
+  [data-reveal=steps]>li{--rv-t:.55s;--rv-d:calc(var(--i,0) * .07s)}
+  /* per element: the phone arrives from where it sits, the two endings answer each other, the photograph and the building take longer */
+  [data-reveal].story__video{--rv-x:40px;--rv-t:.75s;--rv-d:.35s}
+  .ways .new{--rv-d:.14s}
+  .story__kokou{--rv-t:.8s}
+  .story__field img,.ask__bld{--rv-t:.8s}
+  .ask__bld{--rv-d:.1s}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:900px){
+  .is-pre[data-reveal=left]{--rv-x:-20px}
+  .is-pre[data-reveal=right]{--rv-x:20px}
+  [data-reveal].story__video{--rv-x:24px;--rv-d:0s}
+  .is-pre[data-reveal=rise]{--rv-y:28px}
+}
 </style>
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"APED Association","alternateName":"Association pour l&#39;Appui à la Promotion des Enfants Déshérités","url":"https://apedassociation.org","email":"apedassoc@gmail.com","foundingDate":"1998-10-18","address":{"@type":"PostalAddress","addressLocality":"Assahoun","addressRegion":"Maritime Region","addressCountry":"TG"}}</script>
@@ -765,7 +862,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
     </div>
     <div class="split__b">
       <h2 class="kicker" id="tiers-title">Gift levels on Donorbox</h2>
-      <ul class="tiers" style="max-width:none"><li><b>$25</b><span>Helps lay the foundation</span></li><li><b>$50</b><span>A step toward a health center for mothers and children</span></li><li><b>$100</b><span>Helps build a center that will serve 18,000 people in 17 villages</span></li><li><b>$500</b><span>Walls</span></li><li><b>$1,000</b><span>Roof</span></li><li><b>$5,000</b><span>Founding gift</span></li></ul>
+      <ul class="tiers" style="max-width:none" data-reveal="steps"><li><b>$25</b><span>Helps lay the foundation</span></li><li><b>$50</b><span>A step toward a health center for mothers and children</span></li><li><b>$100</b><span>Helps build a center that will serve 18,000 people in 17 villages</span></li><li><b>$500</b><span>Walls</span></li><li><b>$1,000</b><span>Roof</span></li><li><b>$5,000</b><span>Founding gift</span></li></ul>
       <a class="btn btn--wide" style="margin-top:28px" href="https://donorbox.org/rural-health-center-for-women-and-children-kpotame-assahoun-togo-943932" target="_blank" rel="noopener">Lay the foundation <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
     </div>
   </div>
@@ -773,7 +870,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 
 <section class="sec sec--paper" aria-labelledby="trust-title">
   <div class="wrap split" style="align-items:start">
-    <div class="split__a">
+    <div class="split__a" data-reveal="head">
       <h2 class="h2">Your partnership goes beyond the gift.</h2>
       <p class="lead">As a founding partner you receive quarterly photo and video updates from Kpotamé: real progress and real stories from the people the center is for. You become part of the founding story of this community&#39;s health center.</p>
     </div>

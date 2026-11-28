@@ -172,6 +172,45 @@
     });
   });
 
+  /* ---- arrivals: [data-reveal] elements enter once as they scroll in (CSS in site.css, "arrivals").
+     Only what is still below the fold is set back; anything on screen or above stays as it is, so nothing flashes.
+     The quote is split into words, grouped by line; screen readers get the untouched sentence. ---- */
+  var RV = document.querySelectorAll("[data-reveal]");
+  if (RV.length && !reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        e.target.classList.replace("is-pre", "is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    var vh = window.innerHeight;
+    RV.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh) return;
+      var kind = el.getAttribute("data-reveal");
+      if (kind === "lines") {
+        var text = el.textContent, sr = document.createElement("span"), vis = document.createElement("span");
+        sr.className = "sr"; sr.textContent = text; vis.setAttribute("aria-hidden", "true");
+        text.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { vis.appendChild(document.createTextNode(w)); return; }
+          var s = document.createElement("span"); s.className = "rv-w"; s.textContent = w; vis.appendChild(s);
+        });
+        el.textContent = ""; el.appendChild(sr); el.appendChild(vis);
+        var l = -1, last = null;
+        vis.querySelectorAll(".rv-w").forEach(function (s) {
+          var t = s.offsetTop;
+          if (last === null || t > last + 2) { l++; last = t; }
+          s.style.setProperty("--l", l);
+        });
+      } else if (kind === "steps") {
+        Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty("--i", i); });
+      }
+      el.classList.add("is-pre");
+      io.observe(el);
+    });
+  }
+
   /* ---- forms: same handler and form ids as the live site; never a dead button ---- */
   var ENDPOINT = "https://go.draftclicks.com/api/forms/";
   var FALLBACK_EMAIL = "apedassoc@gmail.com";
