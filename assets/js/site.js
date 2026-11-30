@@ -213,7 +213,7 @@
 
   /* ---- forms: same handler and form ids as the live site; never a dead button ---- */
   var ENDPOINT = "https://go.draftclicks.com/api/forms/";
-  var FALLBACK_EMAIL = "apedassoc@gmail.com";
+  var FALLBACK_EMAIL = "info@apedassociation.org";
   function attribution() {
     var q = new URLSearchParams(window.location.search);
     return { utmSource: q.get("utm_source") || "", utmMedium: q.get("utm_medium") || "", utmCampaign: q.get("utm_campaign") || "", landingPage: window.location.href, referrer: document.referrer || "" };
